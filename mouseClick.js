@@ -336,7 +336,6 @@ function mousePressed(){
             win.file.sound.stop();
           }
         
-          win.isOpen = false;
           windows.splice(windows.indexOf(win), 1);
           
           
@@ -413,8 +412,5 @@ function mouseDragged(){
 }
 
 function mouseReleased(){
-  if (activeWindow && activeWindow.app === "audio" && activeWindow.sliderIsDragging){
-    releaseAudioSlider(activeWindow);
-  }
   draggingWindow = null;
 }

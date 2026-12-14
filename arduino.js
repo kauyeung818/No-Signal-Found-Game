@@ -55,7 +55,7 @@ function isValidFrequency(input){
     return false;
   }
 	let difference = Math.abs(input - currentTargetFile.frequency);
-  	signalStrength = constrain(map(difference, 350, 0, 0, 1), 0, 1);
+  signalStrength = constrain(map(difference, 350, 0, 0, 1), 0, 1);
 	if (difference <= 20){
 		return true;
 	}

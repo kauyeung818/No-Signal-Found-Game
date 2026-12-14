@@ -1,4 +1,4 @@
-let gameState = "start";
+let gameState = "desktop";
 let icons = [];
 let evidence = [];
 let font;
@@ -194,7 +194,7 @@ function setup() {
       "Except for one thing. Two of the victims had been reportedly attending the same religious service, the one at St. Monica's. An organization named the Choir of the Amber Lord runs it twice a week. I tried asking around, but no one knows anything out of the ordinary. I'm not sure if this is just a fluke or not. I'll continue updating these entries.\n\n" +
       "Note: Stop using the office computer to search up things. I think someone's been accessing my files.",
       unlocked: false,
-      viewed: false
+      viewed: true
     },
     {
       name:"MISSING",
@@ -203,7 +203,7 @@ function setup() {
       frequency: 1400,
       hasGlitched: false,
       unlocked: false,
-      viewed: false
+      viewed: true
     },
     {
       name:"Interview 1",
@@ -212,7 +212,7 @@ function setup() {
       frequency: 740,
       sound: interview1,
       unlocked: false,
-      viewed: false
+      viewed: true
     },
     {
       name:"Image 2",
@@ -220,7 +220,7 @@ function setup() {
       type: "picture",
       frequency: 1270,
       unlocked: false,
-      viewed: false
+      viewed: true
     },
     {
       name:"Personal Logs",
@@ -233,7 +233,7 @@ function setup() {
       "When I returned to my office, I received a newsletter from them. It was just sitting there on my desk, inviting me to come to their next session. I don't remember giving them my real name.\n\n" +
       "I've decided to take a break from the investigation for a few days. Something isn't adding up.",
       unlocked: false,
-      viewed: false
+      viewed: true
     },
     {
       name:"Interview 2",
@@ -242,7 +242,7 @@ function setup() {
       frequency: 860,
       sound: interview2,
       unlocked: false,
-      viewed: false
+      viewed: true
     },
     {
       name:"OPEN ME",
@@ -259,18 +259,15 @@ function setup() {
     }
   ]
 
-  currentTargetFile = evidence[Math.floor(random(evidence.length))];
+  currentTargetFile = evidence[Math.floor(random(evidence.length - 2))];
   //console.log(currentTargetFile);
 }
 
 function testRadio() {
-  // Map your mouse X position across the canvas to simulate turning the pot
   freq = int(map(mouseX, 0, width, 540, 1600, true));
 
-  // Run your exact same station-checking logic
   signalFound = isValidFrequency(freq);
 
-  // Display debug info on screen so you can see where you are tuning
   fill(255);
   textSize(16);
   text("Frequency: " + freq + " kHz", width/2, 140);
@@ -297,9 +294,6 @@ function draw() {
     }
     if (shutdownMenuOpen){
       drawShutdownMenu();
-    }
-    if (computerErrorOpen){
-      drawMyComputer();
     }
     if (lockedErrorOpen){
       drawErrorLocked();

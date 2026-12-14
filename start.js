@@ -82,7 +82,7 @@ function drawLockScreen(){
 
 function checkLogin(){
   let enteredUser = usernameInput.trim().toLowerCase();
-  let enteredPass = passwordInput.trim().toLowerCase();
+  let enteredPass = passwordInput;
   let validUser = "alester";
   let validPass = "5646363"
   

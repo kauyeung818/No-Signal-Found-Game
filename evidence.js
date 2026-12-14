@@ -227,15 +227,6 @@ function drawRecycle(win){
   text("1 object(s)", x + padding + 5, y + h - padding - 2)
 
   //draw files
-  let columns = int((w - padding * 2)/70);
-  //console.log(columns);
-
-  //spacing between each file
-  let spacingX = 70;
-  let spacingY = 60;
-
-  let col = 0 % columns;
-  let row = int(0 / columns);
 
   let fileX = x + 60;
   let fileY = boxY + 30;
@@ -532,9 +523,9 @@ function decodeFrequency(){
 function chooseNextFile(){
   let lockedFiles = [];
   for (let i = 0; i < evidence.length - 2; i++){
-    let f = evidence[i];
-    if (!f.unlocked){
-      lockedFiles.push(f);
+    let file = evidence[i];
+    if (!file.unlocked){
+      lockedFiles.push(file);
     }
   }
   //console.log(lockedFiles);

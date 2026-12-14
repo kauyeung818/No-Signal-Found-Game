@@ -10,10 +10,15 @@ let endingStarted = false;
 
 let currentText = 1;
 
-let speech = window.speechSynthesis;
-
 function checkViewed(){
-  return evidence.slice(0, 6).every(file => file.viewed);
+  let checkingFiles = [];
+  for (let i = 0; i < evidence.length - 2; i++){
+    let file = evidence[i];
+    if (file.viewed){
+      checkingFiles.push(file);
+    }
+  }
+  return (checkingFiles.length === 6);
 }
 
 function typeWriter(text) {

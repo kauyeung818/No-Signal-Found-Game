@@ -149,12 +149,12 @@ function playAudio(win){
   ){
     if (sound.isPlaying()){
       sound.pause();
-      console.log("Paused");
+      //console.log("Paused");
       isRecordingPlaying = false;
     }
     else {
       sound.play();
-      console.log("Playing");
+      //console.log("Playing");
       isRecordingPlaying = true;
     }
   }
@@ -172,13 +172,6 @@ function playAudio(win){
     win.pausedTime = sound.duration();
     displayTime = sound.duration();
   }
-}
-
-function updateSliderDrag(win){
-  let sliderX = win.x + 20;
-  let sliderW = win.w - 40;
-  let pct = constrain((mouseX - sliderX) / sliderW, 0, 1);
-  win.dragTime = pct * win.file.sound.duration();
 }
 
 function formatTime(seconds){

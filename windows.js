@@ -72,7 +72,6 @@ function openEvidence(file){
   else if (file.type === "audio"){
     newWindow = {
       app: "audio",
-      dragTime: 0,
       pausedTime: 0,
       file: file,
       img: file.img,
@@ -150,7 +149,7 @@ function openEvidence(file){
 }
 
 function drawApp(win){
-  if (win.app === "computer") computerErrorOpen = true;
+  if (win.app === "computer") drawMyComputer();
   else if (win.app === "read") drawReadMe(win);
   else if (win.app === "files") drawFiles(win);
   else if (win.app === "decoder") drawDecoder(win);

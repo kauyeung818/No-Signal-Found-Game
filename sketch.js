@@ -1,4 +1,4 @@
-let gameState = "desktop";
+let gameState = "start";
 let icons = [];
 let evidence = [];
 let font;
@@ -194,7 +194,7 @@ function setup() {
       "Except for one thing. Two of the victims had been reportedly attending the same religious service, the one at St. Monica's. An organization named the Choir of the Amber Lord runs it twice a week. I tried asking around, but no one knows anything out of the ordinary. I'm not sure if this is just a fluke or not. I'll continue updating these entries.\n\n" +
       "Note: Stop using the office computer to search up things. I think someone's been accessing my files.",
       unlocked: false,
-      viewed: true
+      viewed: false
     },
     {
       name:"MISSING",
@@ -203,7 +203,7 @@ function setup() {
       frequency: 1400,
       hasGlitched: false,
       unlocked: false,
-      viewed: true
+      viewed: false
     },
     {
       name:"Interview 1",
@@ -212,7 +212,7 @@ function setup() {
       frequency: 740,
       sound: interview1,
       unlocked: false,
-      viewed: true
+      viewed: false
     },
     {
       name:"Image 2",
@@ -220,7 +220,7 @@ function setup() {
       type: "picture",
       frequency: 1270,
       unlocked: false,
-      viewed: true
+      viewed: false
     },
     {
       name:"Personal Logs",
@@ -233,7 +233,7 @@ function setup() {
       "When I returned to my office, I received a newsletter from them. It was just sitting there on my desk, inviting me to come to their next session. I don't remember giving them my real name.\n\n" +
       "I've decided to take a break from the investigation for a few days. Something isn't adding up.",
       unlocked: false,
-      viewed: true
+      viewed: false
     },
     {
       name:"Interview 2",
@@ -242,7 +242,7 @@ function setup() {
       frequency: 860,
       sound: interview2,
       unlocked: false,
-      viewed: true
+      viewed: false
     },
     {
       name:"OPEN ME",
@@ -255,7 +255,7 @@ function setup() {
       img: textImg,
       type: "text",
       content: "Try taking a look at the radio's LED, or pay attention to the static.",
-      unlocked: true
+      unlocked: false
     }
   ]
 

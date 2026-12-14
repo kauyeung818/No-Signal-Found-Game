@@ -193,7 +193,7 @@ function setup() {
       "There are currently three confirmed disappearances just this month. Something tells me they're all connected, but the victims have no apparent connection to each other. Different ages, occupations, backgrounds, etc.\n\n" +
       "Except for one thing. Two of the victims had been reportedly attending the same religious service, the one at St. Monica's. An organization named the Choir of the Amber Lord runs it twice a week. I tried asking around, but no one knows anything out of the ordinary. I'm not sure if this is just a fluke or not. I'll continue updating these entries.\n\n" +
       "Note: Stop using the office computer to search up things. I think someone's been accessing my files.",
-      unlocked: false,
+      unlocked: true,
       viewed: false
     },
     {
@@ -202,7 +202,7 @@ function setup() {
       type: "picture",
       frequency: 1400,
       hasGlitched: false,
-      unlocked: false,
+      unlocked: true,
       viewed: false
     },
     {
@@ -211,7 +211,7 @@ function setup() {
       type: "audio",
       frequency: 740,
       sound: interview1,
-      unlocked: false,
+      unlocked: true,
       viewed: false
     },
     {
@@ -219,7 +219,7 @@ function setup() {
       img: pictureImg,
       type: "picture",
       frequency: 1270,
-      unlocked: false,
+      unlocked: true,
       viewed: false
     },
     {
@@ -232,7 +232,7 @@ function setup() {
       "Yesterday, I attended one of the Choir's sessions. On the surface, nothing seems out of the ordinary, but I swear there was something off about the members. Something inhuman. For one, they dress in all black and every one of them looks pale and gaunt. I don't know how to explain it.\n\n" +
       "When I returned to my office, I received a newsletter from them. It was just sitting there on my desk, inviting me to come to their next session. I don't remember giving them my real name.\n\n" +
       "I've decided to take a break from the investigation for a few days. Something isn't adding up.",
-      unlocked: false,
+      unlocked: true,
       viewed: false
     },
     {
@@ -241,13 +241,13 @@ function setup() {
       type: "audio",
       frequency: 860,
       sound: interview2,
-      unlocked: false,
+      unlocked: true,
       viewed: false
     },
     {
       name:"OPEN ME",
       img: textImg,
-      unlocked: false,
+      unlocked: true,
       viewed: false
     },
     {

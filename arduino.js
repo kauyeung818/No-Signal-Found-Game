@@ -14,6 +14,7 @@ function drawArduino(){
   if (!port.opened()) return;
 
 	let inData = port.readUntil("\n");
+  console.log("read");
 
 	if (inData && inData.length > 0) {
 		let trimmed = inData.trim();

@@ -151,6 +151,7 @@ function mousePressed(){
   userStartAudio();
   if (!port.opened() && !hasPrompted){
     hasPrompted = true;
+    console.log("opened");
     port.open(9600);
   }
 

@@ -21,13 +21,7 @@ function doubleClicked(){
 
         let boxY = win.y + 55;
 
-        let totalFiles;
-        if (evidence[6].unlocked){
-          totalFiles = evidence.length - 1;
-        }
-        else {
-          totalFiles = evidence.length - 2;
-        }
+        let totalFiles = evidence.length - 1;
         
         for (let i = 0; i < totalFiles; i++){
       
@@ -65,7 +59,7 @@ function doubleClicked(){
           mouseY > hintY - 40 &&
           mouseY < hintY + 40
         ){
-          openEvidence(evidence[7]);
+          openEvidence(evidence[6]);
         }
       }
       return;
@@ -151,7 +145,7 @@ function mousePressed(){
   userStartAudio();
   if (!port.opened() && !hasPrompted){
     hasPrompted = true;
-    console.log("opened");
+    //console.log("opened");
     port.open(9600);
   }
 
@@ -170,7 +164,7 @@ function mousePressed(){
     ){
       passwordFocused = false;
       usernameFocused = true;
-      console.log("username focused");
+      //console.log("username focused");
     }
     else{
       usernameFocused = false;
@@ -184,7 +178,7 @@ function mousePressed(){
     ){
       usernameFocused = false;
       passwordFocused = true;
-      console.log("password focused");
+      //console.log("password focused");
     }
     else{
       passwordFocused = false;
@@ -308,7 +302,7 @@ function mousePressed(){
     for (let i = windows.length - 1; i >= 0; i--){
       let win = windows[i];
       if (win.app === "seventh"){
-        openEvidence(evidence[6]);
+        openWindow(icons[5]);
         popupSound.play();
         //console.log("opened seventh");
         return;

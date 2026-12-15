@@ -12,7 +12,7 @@ let currentText = 1;
 
 function checkViewed(){
   let checkingFiles = [];
-  for (let i = 0; i < evidence.length - 2; i++){
+  for (let i = 0; i < evidence.length - 1; i++){
     let file = evidence[i];
     if (file.viewed){
       checkingFiles.push(file);
@@ -63,6 +63,7 @@ function drawSeventh(win){
   let y = win.y;
   let w = win.w;
   let h = win.h
+  console.log("drew seventh");
   
   drawWindow(x, y, w, h, "OPEN ME");
   drawMenu(x, y, w);

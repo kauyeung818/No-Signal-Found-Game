@@ -82,16 +82,11 @@ function drawFiles(win){
   let spacingX = 70;
   let spacingY = 60;
   let totalFiles;
-  if (checkViewed() && !evidence[6].unlocked){
-    evidence[6].unlocked = true;
+  if (checkViewed()){
+    icons[5].unlocked = true;
   }
-  if (evidence[6].unlocked){
-    totalFiles = evidence.length - 1;
-    console.log("unlocked");
-  }
-  else {
-    totalFiles = evidence.length - 2;
-  }
+  
+  totalFiles = evidence.length - 1;
 
   for (let i = 0; i < totalFiles; i++){
     let file = evidence[i];
@@ -232,12 +227,12 @@ function drawRecycle(win){
   let fileY = boxY + 30;
 
   imageMode(CENTER, CENTER);
-  image(evidence[7].img, fileX, fileY - 10, 80, 80);
+  image(evidence[6].img, fileX, fileY - 10, 80, 80);
   fill(0);
   noStroke();
   textAlign(CENTER, CENTER);
   textSize(14);
-  text(evidence[7].name, fileX, fileY + 20);
+  text(evidence[6].name, fileX, fileY + 20);
 
   pop();
 }
@@ -497,7 +492,7 @@ function decodeFrequency(){
     return;
   }
   
-  for (let i = 0; i < evidence.length - 2; i++){
+  for (let i = 0; i < evidence.length - 1; i++){
     let file = evidence[i];
     let difference = Math.abs(input - file.frequency);
     if (difference <= 20){
@@ -522,7 +517,7 @@ function decodeFrequency(){
 
 function chooseNextFile(){
   let lockedFiles = [];
-  for (let i = 0; i < evidence.length - 2; i++){
+  for (let i = 0; i < evidence.length - 1; i++){
     let file = evidence[i];
     if (!file.unlocked){
       lockedFiles.push(file);

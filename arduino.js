@@ -14,7 +14,7 @@ function drawArduino(){
   if (!port.opened()) return;
 
 	let inData = port.readUntil("\n");
-  console.log("read");
+  //console.log("read");
 
 	if (inData && inData.length > 0) {
 		let trimmed = inData.trim();
@@ -47,6 +47,7 @@ function sendFrequency(){
     //port.write(0);
     port.write(0 + "," + freq + "\n");
   }
+  console.log(freq);
   previousSignal = signalFound;
 }
 

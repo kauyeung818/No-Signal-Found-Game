@@ -26,7 +26,8 @@ function drawIcons(){
   
   imageMode(CENTER);
   textAlign(CENTER, CENTER);
-  for (let icon of icons){
+  for (let i = 0; i < icons.length - 1; i++){
+    let icon = icons[i];
     image(icon.img, icon.x + 35, icon.y + 35, 80, 80);
     
     fill(255);
@@ -34,6 +35,16 @@ function drawIcons(){
     textSize(14);
 
     text(icon.name, icon.x + 35, icon.y + 70);
+  }
+  
+  if (icons[5].unlocked){
+    image(icons[5].img, icons[5].x + 35, icons[5].y + 35, 80, 80);
+    
+    fill(255);
+    noStroke();
+    textSize(14);
+
+    text(icons[5].name, icons[5].x + 35, icons[5].y + 70);
   }
   
   pop();

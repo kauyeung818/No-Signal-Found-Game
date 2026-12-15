@@ -2,7 +2,7 @@ let count = 0;
 
 function openWindow(icon){
   for (let win of windows){
-    if (win.app === icon.app){
+    if (win.app === icon.app && win.app !== "seventh"){
       let existingIndex = windows.indexOf(win);
       windows.splice(existingIndex, 1);
       windows.push(win);
@@ -11,12 +11,48 @@ function openWindow(icon){
     }
   }
   
-  let newWindow = {
-    app: icon.app,
-    x: width * 0.3 + windows.length * 30,
-    y: height * 0.2 + windows.length * 30,
-    w: width * 0.4,
-    h: height * 0.5
+  let newWindow;
+  if (icon.name === "OPEN ME"){
+    let seventhX = random(0, width);
+    let seventhY = random(0, height);
+    if (count === 0){
+      displayedText1 = "";
+      displayedText2 = "";
+      charIndex = 0;
+      currentText = 1;
+      typeSpeed = 30;
+      typingFinished = false;
+      endingStarted = false;
+      lastTypeTime = millis();
+
+      newWindow = {
+        app: "seventh",
+        x: width * 0.35 + windows.length * 30,
+        y: height * 0.2 + windows.length * 20,
+        w: width * 0.275,
+        h: height * 0.55
+      }
+      count++;
+    }
+    else {
+      newWindow = {
+        app: "seventh",
+        x: seventhX,
+        y: seventhY,
+        w: width * 0.275,
+        h: height * 0.55
+      }
+    }
+
+  }
+  else {
+    newWindow = {
+      app: icon.app,
+      x: width * 0.3 + windows.length * 30,
+      y: height * 0.2 + windows.length * 30,
+      w: width * 0.4,
+      h: height * 0.5
+    }
   }
 
   windows.push(newWindow);
@@ -25,7 +61,7 @@ function openWindow(icon){
 
 function openEvidence(file){
   for (let win of windows){
-    if (win.file === file && win.app !== "seventh"){
+    if (win.file === file){
       let existingIndex = windows.indexOf(win);
       windows.splice(existingIndex, 1);
       windows.push(win);
@@ -105,43 +141,6 @@ function openEvidence(file){
         h: height * 0.55
       }
     }
-  }
-  else if (file.name === "OPEN ME"){
-    let seventhX = random(0, width);
-    let seventhY = random(0, height);
-    if (count === 0){
-      displayedText1 = "";
-      displayedText2 = "";
-      charIndex = 0;
-      currentText = 1;
-      typeSpeed = 30;
-      typingFinished = false;
-      endingStarted = false;
-      lastTypeTime = millis();
-
-      newWindow = {
-        app: "seventh",
-        file: file,
-        img: file.img,
-        x: width * 0.35 + windows.length * 30,
-        y: height * 0.2 + windows.length * 20,
-        w: width * 0.275,
-        h: height * 0.55
-      }
-      count++;
-    }
-    else {
-      newWindow = {
-        app: "seventh",
-        file: file,
-        img: file.img,
-        x: seventhX,
-        y: seventhY,
-        w: width * 0.275,
-        h: height * 0.55
-      }
-    }
-
   }
   file.viewed = true;
   windows.push(newWindow);

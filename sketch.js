@@ -1,4 +1,4 @@
-let gameState = "start";
+let gameState = "desktop";
 let icons = [];
 let evidence = [];
 let font;
@@ -179,7 +179,14 @@ function setup() {
       img: recycleImg,
       app: "recycle",
       x: 20,
-      y: height - 135}
+      y: height - 135},
+    {
+      name:"OPEN ME",
+      img: textImg,
+      app: "seventh",
+      unlocked: true,
+      x: 20,
+      y: 320},
   ]
 
   evidence = [
@@ -245,12 +252,6 @@ function setup() {
       viewed: false
     },
     {
-      name:"OPEN ME",
-      img: textImg,
-      unlocked: true,
-      viewed: false
-    },
-    {
       name:"Need a hint?",
       img: textImg,
       type: "text",
@@ -259,7 +260,7 @@ function setup() {
     }
   ]
 
-  currentTargetFile = evidence[Math.floor(random(evidence.length - 2))];
+  currentTargetFile = evidence[Math.floor(random(evidence.length - 1))];
   //console.log(currentTargetFile);
 }
 

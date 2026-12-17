@@ -332,6 +332,13 @@ function mousePressed(){
           }
         
           windows.splice(windows.indexOf(win), 1);
+
+          //opening seventh file
+          if (win.file && checkViewed() && !seventhFileAppeared){
+            seventhFileAppeared = true;
+            icons[5].unlocked = true;
+            notificationSound.play();
+          }
           
           
           if (windows.length > 0){

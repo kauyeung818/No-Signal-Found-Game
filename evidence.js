@@ -82,9 +82,6 @@ function drawFiles(win){
   let spacingX = 70;
   let spacingY = 60;
   let totalFiles;
-  if (checkViewed()){
-    icons[5].unlocked = true;
-  }
   
   totalFiles = evidence.length - 1;
 
@@ -529,6 +526,7 @@ function chooseNextFile(){
     sendFrequency();
     return null;
   }
+
   let index = Math.floor(random(lockedFiles.length));
   currentTargetFile = lockedFiles[index];
   sendFrequency();

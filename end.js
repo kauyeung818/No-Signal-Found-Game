@@ -18,6 +18,9 @@ function checkViewed(){
       checkingFiles.push(file);
     }
   }
+  if (checkingFiles.length === 6){
+    console.log("yay");
+  }
   return (checkingFiles.length === 6);
 }
 
